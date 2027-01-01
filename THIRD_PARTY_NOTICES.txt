@@ -1,0 +1,28 @@
+THIRD-PARTY COMPONENTS AND NOTICES
+==================================
+
+GitHub Subscription Monitor uses third-party Python packages for image
+rendering, system-tray integration, PDF/DOCX/XLSX exports, YAML/TOML output,
+and Persian text shaping. The project-specific custom license applies only
+to original materials owned by Mojtaba Faal. It does not replace the licenses
+or notices governing these dependencies.
+
+Runtime/build packages listed in requirements-build.txt:
+
+- Pillow — https://github.com/python-pillow/Pillow
+- pystray — https://github.com/moses-palmer/pystray
+- openpyxl — https://foss.heptapod.net/openpyxl/openpyxl
+- ReportLab — https://www.reportlab.com/dev/docs/
+- python-docx — https://github.com/python-openxml/python-docx
+- PyYAML — https://github.com/yaml/pyyaml
+- tomli-w — https://github.com/hukkin/tomli-w
+- arabic-reshaper — https://github.com/mpcabd/python-arabic-reshaper
+- python-bidi — https://github.com/MeirKriheli/python-bidi
+- PyInstaller — https://github.com/pyinstaller/pyinstaller
+
+Each package remains subject to its own upstream license, copyright notices,
+and any applicable transitive dependency terms. Review the license files
+provided by the package distributions and the linked upstream projects before
+redistributing a build. No third-party package is relicensed by the project
+license. This list identifies dependencies; it is not a substitute for their
+full license texts.

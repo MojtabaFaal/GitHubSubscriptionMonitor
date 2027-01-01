@@ -1,0 +1,24 @@
+اصلاح و تکمیل Build — GitHub Subscription Monitor 1.0
+=======================================================
+
+شماره نسخه برنامه همچنان 1.0 باقی می‌ماند و این اصلاحات آن را تغییر نمی‌دهند.
+
+خطای گزارش‌شده در Build قبلی:
+PyInstaller فایل اجرایی موقت را با موفقیت می‌ساخت، اما CMD در مرحله بعد دستور FOR /F را اشتباه تجزیه می‌کرد و نمی‌توانست APP_VERSION را بخواند.
+
+اصلاحات Build:
+1) دستور FOR /F حذف شده است.
+2) generate_version_info.py علاوه بر VERSIONINFO، شماره نسخه را در فایل موقت .build_app_version.tmp می‌نویسد.
+3) build_windows.bat مقدار را با SET /P می‌خواند، فایل موقت را حذف و EXE را به نام نسخه‌دار تغییر می‌دهد.
+4) اجرای Build با Administrator شناسایی و متوقف می‌شود؛ PyInstaller اجرای ارتقایافته را توصیه نمی‌کند.
+5) GitHubSubscriptionMonitor.spec فایل اینترنت internet_check_urls.json را در بسته EXE قرار می‌دهد.
+6) پیش از بسته‌بندی، تست‌های test_*.py اجرا می‌شوند.
+
+روش اجرا:
+- CMD فعلی را ببندید.
+- یک Command Prompt یا Windows Terminal عادی باز کنید (Run as administrator را انتخاب نکنید).
+- وارد پوشه پروژه شوید و build_windows.bat را اجرا کنید.
+
+خروجی مورد انتظار:
+dist\GitHubSubscriptionMonitor_1.0.exe
+dist\GitHubSubscriptionMonitor_1.0.exe.sha256.txt

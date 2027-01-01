@@ -1,0 +1,36 @@
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec.bak
+settings.json
+subscriptions.txt
+subscriptions_state.json
+error_log.txt
+error_log.1.txt
+crash_traceback.txt
+version_info.txt
+*.tmp
+.build_app_version.tmp
+
+# Local publishing instructions and runtime files
+.local-publish/
+.instance.lock
+.scheduled-check
+*.log
+*.exe
+*.zip
+.env
+.env.*
+*.bak
+*.corrupt*
+# Local subscription lists
+*.txt
+!requirements-build.txt
+!LICENSE_FA.txt
+!THIRD_PARTY_NOTICES.txt
+!BUILD_FIX_NOTES_FA.txt
+!CHANGELOG_1.0.txt
+!RESOURCE_NOTES_FA.txt
+!TEST_REPORT.txt

@@ -1,0 +1,78 @@
+GitHub Subscription Monitor — changes included in the maintained 1.0 source
+==========================================================================
+
+- Kept APP_VERSION, Windows VERSIONINFO and the intended executable filename at 1.0.
+- Replaced numeric Spinbox settings with read-only ComboBox lists.
+- Added exact RAW file size in bytes; cached it and backfill older records once when size was missing.
+- Added the File size column between Line count and Description, including all 13 export formats.
+- Improved Normal/Base64 detection by prioritizing known proxy URI schemes and requiring successful UTF-8 decoding with recognizable proxy URIs for Base64.
+- Unified checkbox state with native Treeview row selection: every highlighted row is checked, deselected rows are unchecked, and Ctrl/Shift/keyboard selection is synchronized. Shift-click and Shift+Arrow ranges use a stable application-managed anchor, including Ctrl+Shift additive selection.
+- Added context actions to test the current row, highlighted rows, or all rows in the table.
+- Centered dialogs in the monitor work area and corrected exact independent main/Internet window percentages; the Internet dashboard is now a standard resizable non-modal window with native Minimize and Maximize/Restore controls.
+- Localized the application name in About and Update windows; corrected RTL Scheduling radio order and placed Persian Scheduling/automatic-update checkbox indicators on the right.
+- Updated PNG/JPG/PDF/XLSX export column widths as the table layout evolved; the final maintained 1.0 layout has twelve columns.
+- Updated user guides and the test report.
+
+The 1.0 version is intentionally unchanged at the project owner's request.
+
+
+Additional maintenance in the same 1.0 release
+------------------------------------------------
+- Restored the configured main-window percentage and center position every time the application is reopened from the System Tray.
+- Removed the separate GitHub page-link table column. Reordered RAW after File name and replaced the arrow marker with a compact 🔗 icon.
+- Removed row-level double-click navigation. A single click on Owner, Repository, File name, or RAW opens the corresponding GitHub page.
+- Added per-link hover feedback: link color changes, text becomes bold, and the pointer changes to a hand.
+- Corrected per-column alignment and bidirectional text direction for identifiers, dates, age, file size, and Description.
+- Recalculated the Description column width after resize and language changes so a maximized table does not leave a blank trailing area.
+- Removed the GitHub page-link field from all result exports; all output formats now use the same twelve-column order as the main table.
+- APP_VERSION remains 1.0.
+
+
+Rate-limit resilience and keyboard navigation — maintained 1.0
+----------------------------------------------------------------
+- Added optional (enabled by default) alternate RAW CDN fallback after GitHub RAW HTTP rate limits, transient 5xx responses, or network failures: primary jsDelivr, GitHack, and Statically are attempted first; jsDelivr's Fastly/Gcore/testingcf test hosts are last-resort routes. Gist-specific fallback URLs are also supported.
+- Corrected the documented Statically GitHub Gist URL shape and documented that alternate Fastly/Gcore/testingcf jsDelivr hosts are experimental test endpoints, not independent production providers.
+- Serialized GitHub REST API metadata requests, added a short inter-request gap, monitored rate-limit response headers, and paused API calls through the reported reset window. This does not bypass the public REST API limit; exact commit timestamps still depend on that API.
+- Added a Settings checkbox to enable or disable alternate RAW CDN fallback.
+- Opening the application with a saved non-empty subscription list no longer starts automatic checks; manual checks and explicitly scheduled checks remain available.
+- Added table shortcuts and a Help → Keyboard shortcuts dialog, including selection, clipboard, deletion, check, file and context-menu commands.
+- Right-click context menu placement and label direction follow Persian RTL or English LTR, and commands show their keyboard shortcuts at the beginning.
+- Kept APP_VERSION and executable version metadata at 1.0.
+
+- Increased left-side spacing in Owner, Repository, and File name cells so the first glyph is clear of the custom cell-border overlay.
+
+- Removed all LRI/PDI Unicode isolate controls from shortcut labels. Persian context-menu and shortcut-dialog entries now use a widely supported RTL paragraph mark with normal implicit LTR rendering for key chords, preventing visible “LRI” / “PDI” artifacts in Windows/Tk.
+
+
+2026-12-20 — RAW source attribution fix
+- The Description column now identifies the actual successful content source (GitHub RAW, jsDelivr, GitHack, Statically, or the selected fallback mirror).
+- GitHub API rate-limit/commit-history errors are shown only as secondary metadata information when RAW content was successfully fetched; they no longer make a successful CDN fetch appear to have failed.
+- The selected RAW source is retained for direct GitHub and CDN responses, including cached checks.
+- Added regression tests; total automated tests: 68 passed.
+
+2027-01-01 | Version 1.0
+- Successful RAW checks display the provider alone. Metadata errors do not count as failed downloads.
+- Removed experimental mirrors and rejected HTML in RAW responses.
+- Kept content validators specific to their source. Cleared stale timestamps on fresh undated results.
+- Enabled native Windows RTL layout for Persian context commands and separate shortcut fields.
+
+Large-list performance update (1.0)
+- Separated RAW downloads and serial date lookups. Added cancellation guards.
+- Batched automatic sorting, storage and table redraws. Reused the TLS trust store.
+- Shared wait time across fallback routes. Added offline large-list regression tests.
+
+RAW read timeout fix (1.0)
+- Honor the configured socket timeout independently for GitHub RAW and each mirror.
+- Show read timeouts in the result column and preserve provider diagnostics in state.
+- Stop skips remaining mirror attempts.
+
+Manual entry and results refresh (1.0)
+- Clear five displayed result fields during Check all and sort by newest timestamp as dates arrive.
+- Add scrolling, focus and clipboard actions to manual entry.
+- Remove the append-from-file command. Preserve active TXT documents and clipboard input.
+
+2027-01-01 — File date fallback (version remains 1.0)
+- Added exact-file GitHub web metadata fallback after REST failure or quota exhaustion.
+- Added mocked regression tests for the two reported RAW paths and rejection of unrelated history.
+
+RTL: Persian main menus use native mirrored Windows popups; mixed description and export labels use explicit RTL paragraph embedding without isolates.

@@ -1,0 +1,12 @@
+GitHub Subscription Monitor 1.0
+82 tests passed with python -B -m unittest discover -q on Linux.
+Headless tests cover five blank result cells, delayed dates, error rows, actual TXT ordering in a temporary directory, duplicate links, clipboard commands, and both locales.
+Tk widgets and network calls were simulated. Windows EXE and live network not tested.
+
+File-date fallback regression: 85 tests passed under Linux/Xvfb; Python compilation passed. The two reported URLs were tested with simulated metadata responses only. Live GitHub DNS was unavailable in this environment; actual endpoint responses and Windows EXE build were not verified.
+
+Windows Task Scheduler: 88 unit tests passed on Linux; Windows registration and live execution not tested. Interactive user must be logged in. Re-save existing schedule after upgrade.
+
+RTL display: 92 unit tests passed on Linux; native menu calls mocked. Explicit RTL embedding for mixed Persian text, native mirrored Windows main menus. Actual Windows rendering not visually verified.
+
+Resource optimization: 95 offline unit tests passed; compileall passed. No Windows GUI or live resource benchmark performed. See RESOURCE_NOTES_FA.txt.
